@@ -46,7 +46,7 @@ class Scanner {
 
   private until(condition: () => boolean) {
     while (!condition()) {
-      this.advance(); 
+      this.advance();
     }
   }
 
@@ -144,6 +144,7 @@ class Scanner {
         break;
     }
   }
+
   public scanTokens() {
     while (!this.isAtEnd()) {
       this.start = this.current;

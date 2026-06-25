@@ -1,7 +1,7 @@
 import { Scanner } from "./scanner.ts";
 
 function reportError(line: number) {
-  console.error(`[Line ${line}] Parse error`);
+  console.error(`[Line ${line}] Error`);
 }
 
 const source = await Deno.readTextFile("blog/test.md");
