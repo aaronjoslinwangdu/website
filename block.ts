@@ -1,46 +1,57 @@
-// blocks
-//
-// - leaf blocks
-//
-// -- thematic breaks (---, ***, ___)
-// -- atx headings (#, ##, ###, ####, #####, ######)
-// -- setext break (===)
-// -- indented code block (4+ blank lines)
-// -- fenced code block (```lang, ~~~lang)
-// -- html block
-// -- link reference ([foo]: /url "title" [foo])
-// -- paragraph (anything that can't be parsed as above)
-//
-// - container blocks
-//
-// -- block quotes (>)
-// -- list items (1., 1), -, +, *)
+// subset of commonmark blocks that i plan to use
+// from: https://spec.commonmark.org/0.31.2/#blocks-and-inlines
 
-class Leaf {
+interface Leaf {
+  isClosed: boolean;
+  readonly text: string;
+}
+
+interface Container {
+  isClosed: boolean;
+  readonly children: Array<Block>;
+}
+
+type Block = Container | Leaf;
+
+class Thematic implements Leaf {
   constructor(
-    public readonly type: "thematic" | "heading" | "code_block" | "paragraph",
     public readonly text: string,
-    public readonly isOpen: boolean,
+    readonly isClosed: boolean,
   ) {}
 }
 
-class Quote {
+class Heading implements Leaf {
+  constructor(
+    public readonly text: string,
+    readonly isClosed: boolean,
+  ) {}
+}
+
+class CodeBlock implements Leaf {
+  constructor(
+    public readonly text: string,
+    readonly isClosed: boolean,
+  ) {}
+}
+
+class Paragraph implements Leaf {
+  constructor(
+    public readonly text: string,
+    readonly isClosed: boolean,
+  ) {}
+}
+
+class BlockQuote implements Container {
   public readonly children: Block[] = [];
-  public isOpen = true;
-  constructor() {}
+  public isClosed = false;
 }
 
-class ListItem {
-  constructor(public readonly block: Block) {}
+class List implements Container {
+  public readonly children: Block[] = [];
+  public isClosed = false;
+
+  constructor(
+    public readonly text: string,
+    public readonly type: "ordered" | "unordered",
+  ) {}
 }
-
-class List {
-  public readonly children: ListItem[] = [];
-  public isOpen = true;
-  constructor(public readonly type: "ordered" | "unordered") {}
-}
-
-type Container = Quote | List;
-type Block = Container | Leaf;
-
-export { Leaf, List, ListItem, Quote, type Container, type Block };
